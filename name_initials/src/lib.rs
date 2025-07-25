@@ -1,12 +1,15 @@
+
+
 pub fn initials(names: Vec<&str>) -> Vec<String> {
-    let mut arr: Vec<String> = Vec::new();
-    
-    for i in names {
-        let mut str: Vec<String> = Vec::new();
-        for c in i.split_whitespace() {
-         str.push(String::from(c.chars().nth(0).unwrap())+".");
-        }
-        arr.push(str.join(" "));
-    }
-    arr
+    names
+        .iter()
+        .map(|f| {
+            f.split_whitespace()
+                .filter_map(|c| c.chars().next())
+                .map(|f| format!("{}.", f))
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .collect()
 }
+
