@@ -1,4 +1,5 @@
-#[derive(Debug)]
+#[derive(Debug , PartialEq)]
+
 pub struct Matrix(pub(u32, u32),pub(u32, u32));
 
 pub fn transpose(m: Matrix) -> Matrix {
