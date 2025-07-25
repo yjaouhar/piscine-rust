@@ -3,7 +3,7 @@ pub fn initials(names: Vec<&str>) -> Vec<String> {
     
     for i in names {
         let mut str: Vec<String> = Vec::new();
-        for c in i.split_ascii_whitespace() {
+        for c in i.split_whitespace() {
          str.push(String::from(c.chars().nth(0).unwrap())+".");
         }
         arr.push(str.join(" "));
