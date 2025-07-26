@@ -1,29 +1,22 @@
 pub fn delete_and_backspace(s: &mut String) {
-    let mut i = 0;
-    let mut c = 0;
-    while i < s.len() {
-        if let Some(x) = s.chars().nth(i) {
-            if x == '-' {
-                s.remove(i);
-                if i != 0 {
-                    s.remove(i - 1);
-                    
-                }else{
-                    continue;
-                }
-                i = i - 2;
-            } else if x == '+' {
-                c = c + 1;
-                s.remove(i);
-                i = i - 1;
-            } else if c != 0 {
-                s.remove(i);
-                i = i - 1;
-                c = c - 1;
-            }
+    let mut backspace = String::new();
+    let mut delete = String::new();
+    for c in s.chars() {
+        if c == '-' {
+            backspace.pop();
+        } else {
+            backspace.push(c);
         }
-        i = i + 1;
     }
+    for c in backspace.chars().rev() {
+        if c == '+' {
+            delete.pop();
+        } else {
+            delete.push(c);
+        }
+    }
+    *s = delete.chars().rev().collect();
+ 
 }
 
 pub fn do_operations(v: &mut [String]) {

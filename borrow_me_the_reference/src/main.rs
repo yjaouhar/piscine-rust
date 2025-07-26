@@ -1,7 +1,7 @@
 use borrow_me_the_reference::*;
 
 fn main() {
-    let mut a = "------".to_owned();
+    let mut a = "bpp--o+er+++sskroi-++lcw".to_owned(); // erroi-w
     let mut b = [
         "5-2".to_owned(),
         "3+2".to_owned(),
