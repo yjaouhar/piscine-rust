@@ -1,6 +1,6 @@
 pub fn nbr_function(c: i32) -> (i32, f64, f64) {
     let f: f64 = c as f64;
-    (c, f.exp(), f.ln())
+    (c, f.exp(), (f).abs().ln())
 }
 
 pub fn str_function(a: String) -> (String, String) {
@@ -13,7 +13,7 @@ pub fn str_function(a: String) -> (String, String) {
 }
 
 pub fn vec_function(b: Vec<i32>) -> (Vec<i32>, Vec<f64>) {
-    let arr: Vec<f64> = b.iter().map(|f| (*f as f64).ln()).collect();
+    let arr: Vec<f64> = b.iter().map(|f| (*f as f64).abs().ln()).collect();
 
-    (b.clone(), arr)
+    (b, arr)
 }
