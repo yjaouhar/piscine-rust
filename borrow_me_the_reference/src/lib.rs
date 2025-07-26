@@ -23,11 +23,11 @@ pub fn do_operations(v: &mut [String]) {
     for i in v {
         if i.contains("+") {
             let m: Vec<_> = i.split("+").collect();
-            let res = m[0].parse::<u32>().unwrap() + m[1].parse::<u32>().unwrap();
+            let res = m[0].parse::<i32>().unwrap() + m[1].parse::<i32>().unwrap();
             *i = res.to_string();
         } else if i.contains("-") {
             let m: Vec<_> = i.split("-").collect();
-            let res = m[0].parse::<u32>().unwrap() - m[1].parse::<u32>().unwrap();
+            let res = m[0].parse::<i32>().unwrap() - m[1].parse::<i32>().unwrap();
             *i = res.to_string();
         }
     }
