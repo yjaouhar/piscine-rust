@@ -1,7 +1,7 @@
 use capitalizing::*;
 
 fn main() {
-    // println!("{}", capitalize_first("this is working"));
-    println!("{}", title_case("hello my\t\tname is carl"));
-    // println!("{}", change_case("heLLo THere"));
+    println!("{}", capitalize_first(""));
+    println!("{}", title_case(""));
+    println!("{}", change_case(""));
 }

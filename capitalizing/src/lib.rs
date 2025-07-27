@@ -1,10 +1,16 @@
 pub fn capitalize_first(input: &str) -> String {
+    if input.len() <= 0 {
+        return "".to_string();
+    }
     let mut arr: Vec<String> = input.chars().map(|c| c.to_string()).collect();
     arr[0] = arr[0].to_uppercase();
     arr.join("")
 }
 
 pub fn title_case(input: &str) -> String {
+        if input.len() <= 0 {
+        return "".to_string();
+    }
     let arr = input.split(" ").collect::<Vec<_>>();
     let mut sl: Vec<String> = Vec::new();
     for i in arr.iter() {
@@ -22,6 +28,9 @@ pub fn title_case(input: &str) -> String {
 }
 
 pub fn change_case(input: &str) -> String {
+        if input.len() <= 0 {
+        return "".to_string();
+    }
     let arr = input.split(" ").collect::<Vec<_>>();
     let mut sl: Vec<String> = Vec::new();
     for i in arr.iter() {
