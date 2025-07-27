@@ -31,6 +31,6 @@ pub struct Point(pub f64, pub f64);
 
 impl Point {
     pub fn distance(&self, other: Point) -> f64 {
-        ((other.0 - self.0).powi(2) + (other.0 - self.0).powi(2)).sqrt()
+        ((other.0 - self.0).powi(2) + (other.1 - self.1).powi(2)).sqrt()
     }
 }
