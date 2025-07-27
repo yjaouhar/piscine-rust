@@ -22,7 +22,7 @@ impl Circle {
         let a = self.center.0 - other.center.0;
         let b = self.center.1 - other.center.1;
         let d = (a * a + b * b).sqrt();
-        d < (self.radius + other.radius) && d > (self.radius + other.radius).abs()
+        d < (self.radius + other.radius) && d > (self.radius - other.radius).abs()
     }
 }
 
