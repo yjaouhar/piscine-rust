@@ -17,7 +17,7 @@ pub fn cipher(original: &str, ciphered: &str) -> Result<(), CipherError> {
         }
     }
 if s!=ciphered{
-    return  Err(CipherError{expected:original.to_string()});
+    return  Err(CipherError{expected:s});
 
 }
     Ok(())
