@@ -25,6 +25,7 @@ pub struct Form {
 
 impl Form {
     pub fn validate(&self) -> Result<(), FormError> {
+
         if self.name == "" {
             return Err(FormError::new(
                 "name",
@@ -32,14 +33,15 @@ impl Form {
                 "Username is empty",
             ));
         }
+
         if self.password.chars().count() < 8 {
             return Err(FormError::new(
                 "password",
                 self.password.clone(),
                 "Password should be at least 8 characters long",
             ));
-        } else if self.password.chars().any(|w| w.is_ascii_alphanumeric())
-            || self.password.chars().any(|w| !w.is_alphanumeric())
+        } else if !self.password.chars().any(|w| !w.is_ascii_alphanumeric())
+            || !self.password.chars().any(|w| w.is_ascii_digit()) || !self.password.chars().any(|w| w.is_ascii_alphabetic())
         {
             return Err(FormError::new(
                 "password",
