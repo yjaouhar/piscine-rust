@@ -1,4 +1,5 @@
 use chrono::Local;
+use chrono::Utc;
 // this will be the structure that wil handle the errors
 #[derive(Debug, Eq, PartialEq)]
 pub struct FormError {
@@ -10,7 +11,7 @@ pub struct FormError {
 impl FormError {
     pub fn new(field_name: &'static str, field_value: String, err: &'static str) -> Self {
         Self {
-            form_values: (field_name.to_string(), field_value),
+            form_values: (field_name.to_string(), field_value.to_string()),
             date: (Local::now().format("%Y-%m-%d %H:%M:%S").to_string()),
             err: (err.to_string()),
         }
@@ -47,9 +48,6 @@ impl Form {
                 "Password should be a combination of ASCII numbers, letters and symbols",
             ));
         }
-
-        // || self.password.chars().any(|w| !w.is_ascii_alphanumeric())
-
         Ok(())
     }
 }
