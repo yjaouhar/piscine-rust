@@ -1,19 +1,19 @@
 use chrono::Local;
-use chrono::Utc;
+// use chrono::Utc;
 // this will be the structure that wil handle the errors
 #[derive(Debug, Eq, PartialEq)]
-pub struct FormError {
-    pub form_values: (String, String),
+pub struct FormError<'a> {
+    pub form_values: (&'a str, String),
     pub date: String,
-    pub err: String,
+    pub err: &'a str,
 }
 
-impl FormError {
-    pub fn new(field_name: &'static str, field_value: String, err: &'static str) -> Self {
+impl<'a> FormError<'a> {
+    pub fn new(field_name: &'a str, field_value: String, err: &'a str) -> Self {
         Self {
-            form_values: (field_name.to_string(), field_value.to_string()),
+            form_values: (field_name, field_value.to_string()),
             date: (Local::now().format("%Y-%m-%d %H:%M:%S").to_string()),
-            err: (err.to_string()),
+            err: err,
         }
     }
 }
