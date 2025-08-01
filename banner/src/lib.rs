@@ -7,8 +7,8 @@ pub struct Flag {
     desc: String,
 }
 
-impl<'a> Flag<'a> {
-    pub fn opt_flag(name: &'a str, d: &'a str) -> Self {
+impl Flag {
+    pub fn opt_flag(name: &str, d: &str) -> Self {
         Flag {
             short_hand: format!("-{}", name.chars().nth(0).unwrap().to_string()),
             long_hand: format!("--{}", name),
@@ -25,25 +25,34 @@ pub struct FlagsHandler {
 
 impl FlagsHandler {
     pub fn add_flag(&mut self, flag: Flag, func: Callback) {
-        self.flags.insert((flag.short_hand.clone(),flag.long_hand.clone()),func)
+        self.flags.insert(
+            (
+                flag.short_hand.clone().to_string(),
+                flag.long_hand.clone().to_string(),
+            ),
+            func,
+        );
     }
 
     pub fn exec_func(&self, input: &str, argv: &[&str]) -> Result<String, String> {
-       match self.flags.get(input){
-        Some(func) => func(&argv[0] , &argv[1]).map_err(|er| er.to_string()),
-        None => Err("Flag not found".to_string()),
-       }
+        for (k, v) in &self.flags {
+            if k.0 == input || k.1 == input {
+            
+              return v(argv[0] ,argv[1]).map_err(|err| err.to_string());
+            }
+        }
+     Err("error".to_string())
     }
 }
 
 pub fn div(a: &str, b: &str) -> Result<String, ParseFloatError> {
-    let a1 = match a.parse::<f64>()? ;
-      let b1 = match b.parse::<f64>()?
-  Ok((a1/b1).to_string())
+    let a1 = a.parse::<f64>()?;
+    let b1 = b.parse::<f64>()?;
+    Ok((a1 / b1).to_string())
 }
 
 pub fn rem(a: &str, b: &str) -> Result<String, ParseFloatError> {
-       let a1 = match a.parse::<f64>()?;
-      let b1 = match b.parse::<f64>()?;
-  Ok((a1%b1).to_string())
+    let a1 = a.parse::<f64>()?;
+    let b1 = b.parse::<f64>()?;
+    Ok((a1 % b1).to_string())
 }
