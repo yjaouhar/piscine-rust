@@ -21,8 +21,6 @@ pub fn expected_variable(compared: &str, expected: &str) -> Option<String> {
     if len == 0 {
         return None;
     }
-    
-
 
     let similarity = if dist > len {
         0.0
