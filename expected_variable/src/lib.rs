@@ -5,6 +5,7 @@ pub fn expected_variable(compared: &str, expected: &str) -> Option<String> {
      let compared_camel = compared.to_case(Case::Camel).to_lowercase();
     let compared_snake = compared.to_case(Case::Snake).to_lowercase();
     let compared_lower = compared.to_lowercase();
+    
 
 
     if compared_lower != compared_camel && compared_lower != compared_snake {
