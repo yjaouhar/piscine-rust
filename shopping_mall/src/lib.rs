@@ -163,7 +163,6 @@ pub fn highest_paid_employee(mall: &Mall) -> Vec<(&String, &Employee)> {
                     highest_paid.clear();
                     highest_paid.push((name, employee));
                 } else if (employee.salary - max_salary).abs() < f64::EPSILON {
-                    // salary == max_salary
                     highest_paid.push((name, employee));
                 }
             }
