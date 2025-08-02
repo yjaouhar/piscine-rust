@@ -174,25 +174,19 @@ pub fn highest_paid_employee(mall: &Mall) -> Vec<(&String, &Employee)> {
 }
 
 pub fn nbr_of_employees(mall: &Mall) -> usize {
-    let mut count = mall.guards.len();
-
-    for i in mall.floors.iter() {
-        for (_, v) in &i.1.stores {
-            count += v.employees.len();
-        }
-    }
-
-    count
+       mall.floors
+        .values()
+        .map(|floor| {
+            floor.stores.values().map(|store| store.employees.len()).sum::<usize>()
+        })
+        .sum()
 }
 
 pub fn check_for_securities(mall: &mut Mall, arr: [(String, Guard); 10]) {
-    let count: u64 = mall.floors.iter().map(|f| f.1.size_limit).sum();
-    for i in arr {
-        let _ = match mall.guards.insert(i.0, i.1) {
-            Some(s) => Some(s),
-            None => None,
-        };
-        if mall.guards.len() as u64 == (count / 200) {
+    let count  = mall.floors.values().map(|f| f.size_limit).sum::<u64>() / 200;
+     for (name, guard) in arr {
+        mall.guards.insert(name, guard);
+        if mall.guards.len() as u64 >= count {
             break;
         }
     }
@@ -204,9 +198,9 @@ pub fn cut_or_raise(mall: &mut Mall) {
         for (_, v) in &mut i.1.stores {
             for (key, value) in &mut v.employees {
                 if value.working_hours.1 - value.working_hours.0 >= 10 {
-                    value.salary *= 1.10
+                    value.salary = (value.salary * 1.10).round()
                 } else {
-                    value.salary *= 0.90
+                     value.salary = (value.salary * 0.90).round()
                 }
             }
         }
