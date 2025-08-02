@@ -1,5 +1,3 @@
-// use json::*;
-
 pub struct Food {
     pub name: String,
     pub calories: (String, String),
@@ -17,22 +15,23 @@ pub fn calculate_macros(foods: &[Food]) -> json::JsonValue {
     json["fats"] = (0.0).into();
 
     for i in foods {
-        json["cals"] =
-            (((json["cals"].as_f64().unwrap_or(0.0) + (i.proteins * i.nbr_of_portions)) * 100.0)
-                .round()
-                / 100.0)
-                .into();
-        json["carbs"] = (((json["carbs"].as_f64().unwrap_or(0.0) + (i.fats * i.nbr_of_portions))
+
+        json["carbs"] = (((json["carbs"].as_f64().unwrap_or(0.0) + (i.carbs * i.nbr_of_portions))
             * 100.0)
             .round()
             / 100.0)
             .into();
         json["proteins"] =
-            (((json["proteins"].as_f64().unwrap_or(0.0) + (i.carbs * i.nbr_of_portions)) * 100.0)
+            (((json["proteins"].as_f64().unwrap_or(0.0) + (i.proteins * i.nbr_of_portions)) * 100.0)
                 .round()
                 / 100.0)
                 .into();
-        json["fats"] = (((json["proteins"].as_f64().unwrap_or(0.0)
+        json["fats"] =
+            (((json["fats"].as_f64().unwrap_or(0.0) + (i.fats * i.nbr_of_portions)) * 100.0)
+                .round()
+                / 100.0)
+                .into();
+        json["cals"] = (((json["cals"].as_f64().unwrap_or(0.0)
             + (i.calories.1.replace("kcal", "").parse::<f64>().unwrap() * i.nbr_of_portions))
             * 100.0)
             .round()
