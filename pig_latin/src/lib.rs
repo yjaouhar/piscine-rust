@@ -4,7 +4,7 @@ pub fn pig_latin(text: &str) -> String {
         let mut arr = String::new();
         for (i, c) in text.char_indices() {
             if "aeiou".contains(c) {
-                if c == 'u' && &text[i - 1..i] == "q" && arr.len() > 1 {
+                if i!=0 && c == 'u' && &text[i - 1..i] == "q" && arr.len() > 1 {
                     arr.push(c);
                     s = text[i + 1..].to_string() + &arr + "ay";
                     break;
