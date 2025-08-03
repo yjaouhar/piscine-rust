@@ -1,12 +1,12 @@
-use convert_case::{Case, Casing};
+// use convert_case::{Case, Casing};
 use edit_distance::edit_distance;
 
 pub fn expected_variable(compared: &str, expected: &str) -> Option<String> {
-    let compared_camel = compared.to_case(Case::Camel).to_lowercase();
-    let compared_snake = compared.to_case(Case::Snake).to_lowercase();
-    let compared_lower = compared.to_lowercase();
+    // let compared_camel = compared.to_case(Case::Camel).to_lowercase();
+    // let compared_snake = compared.to_case(Case::Snake).to_lowercase();
+    // let compared_lower = compared.to_lowercase();
 
-    if compared_lower != compared_camel && compared_lower != compared_snake {
+    if !is_camel_case(compared) && !is_snake_case(&compared.to_lowercase()) {
         return None;
     }
     let compared_lower = compared.to_lowercase();
@@ -31,4 +31,37 @@ pub fn expected_variable(compared: &str, expected: &str) -> Option<String> {
     } else {
         None
     }
+}
+
+fn is_camel_case(s: &str) -> bool {
+    if s.contains('_') || s.is_empty() {
+        return false;
+    }
+    let mut chars = s.chars();
+    if let Some(first) = chars.next() {
+        if !first.is_ascii_alphabetic() {
+            return false;
+        }
+    } else {
+        return false;
+    }
+
+    for c in chars {
+        if !c.is_ascii_alphanumeric() {
+            return false;
+        }
+    }
+    true
+}
+
+fn is_snake_case(s: &str) -> bool {
+    if s.is_empty() {
+        return false;
+    }
+    for c in s.chars() {
+        if !(c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_') {
+            return false;
+        }
+    }
+    true
 }
