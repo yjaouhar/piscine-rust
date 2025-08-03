@@ -1,3 +1,3 @@
 pub mod mobs;
 
-use crate::mobs::{Mob, boss::Boss, member::*};
+use crate::mobs::{boss::Boss, member::{self, *}, Mob};
