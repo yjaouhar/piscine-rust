@@ -1,6 +1,6 @@
 use spelling::*;
 
 fn main() {
-    println!("{}", spell(348));
-    println!("{}", spell(9996));
+    println!("{}", spell(605));
+    println!("{}", spell(910112));
 }
