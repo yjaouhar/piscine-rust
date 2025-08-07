@@ -1,4 +1,4 @@
-#[derive(Debug, PartialEq)]
+#[derive(Debug,Clone, PartialEq)]
 pub enum Role {
     CEO,
     Manager,
@@ -22,9 +22,9 @@ pub struct WorkEnvironment {
 
 pub type Link = Option<Box<Worker>>;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Worker {
-    pub role: String,
+    pub role: Role,
     pub name: String,
     pub next: Link,
 }
@@ -36,7 +36,7 @@ impl WorkEnvironment {
 
     pub fn add_worker(&mut self, name: &str, role: &str) {
         self.grade = Some(Box::new(Worker {
-            role: role.to_string(),
+            role: Role::from(role),
             name: name.to_string(),
             next: self.grade.take(),
         }));
@@ -52,8 +52,6 @@ impl WorkEnvironment {
     pub fn last_worker(&self) -> Option<(String, Role)> {
         let last = self.grade.as_ref()?;
 
-        Some((last.name.to_string(), Role::from(last.role.as_str())))
+        Some((last.name.to_string(), last.role.clone()))
     }
 }
-
-
