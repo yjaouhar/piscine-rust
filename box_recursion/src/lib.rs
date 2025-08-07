@@ -10,8 +10,7 @@ impl From<&str> for Role {
         match s {
             "CEO" => Role::CEO,
             "Manager" => Role::Manager,
-            "Worker" => Role::Worker,
-            _ => todo!(),
+            _ => Role::Worker,
         }
     }
 }
@@ -44,13 +43,17 @@ impl WorkEnvironment {
     }
 
     pub fn remove_worker(&mut self) -> Option<String> {
-        todo!()
+        let last = self.grade.take()?;
+        self.grade = last.next;
+
+        Some(last.name)
     }
 
     pub fn last_worker(&self) -> Option<(String, Role)> {
-        
-        let last  = self.grade.unwrap().name;
-        // println!("-----> {:?}", );
-        Some(("hhhh".to_string() , Role::CEO))
+        let last = self.grade.as_ref()?;
+
+        Some((last.name.to_string(), Role::from(last.role.as_str())))
     }
 }
+
+
