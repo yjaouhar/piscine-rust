@@ -1,5 +1,3 @@
-
-
 #[derive(Debug)]
 pub struct Player {
     pub name: String,
@@ -19,7 +17,7 @@ pub struct Meat {
 }
 
 impl Player {
-    pub fn eat <T :Food>(&mut self, food: T) {
+    pub fn eat<T: Food>(&mut self, food: T) {
         self.strength += food.gives();
     }
 }
@@ -36,14 +34,21 @@ impl Food for Fruit {
 
 impl Food for Meat {
     fn gives(&self) -> f64 {
-        self.weight_in_kg * 4.0 + self.fat_content * 9.0
+
+       let fat_kg = self.weight_in_kg * self.fat_content;
+        let protein_kg = self.weight_in_kg - fat_kg;
+        (protein_kg * 4.0) + (fat_kg * 9.0)
     }
 }
 
-impl  std::fmt::Display for Player {
+impl std::fmt::Display for Player {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        writeln!(f,"name: {}" , self.name) ?;
-        writeln!(f,"strength: {}, score: {}, money: {}" , self.strength , self.score ,self.money) ?;
-        writeln!(f ,"weapons: {:?}" , self.weapons)
+        writeln!(f, "{}", self.name)?;
+        writeln!(
+            f,
+            "Strength: {}, Score: {}, Money: {}",
+            self.strength, self.score, self.money
+        )?;
+        write!(f, "Weapons: {:?}", self.weapons)
     }
 }
