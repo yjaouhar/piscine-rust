@@ -54,7 +54,7 @@ impl From<u32> for RomanNumber {
                         vec.push(RomanDigit::from(1));
                     }
                 } else {
-                    vec = [RomanDigit::I, RomanDigit::X].to_vec(); 
+                    vec = [RomanDigit::I, RomanDigit::X].to_vec();
                 }
                 vec
             }
@@ -63,62 +63,49 @@ impl From<u32> for RomanNumber {
                 let mut vec = Vec::new();
                 if value < 40 {
                     for _ in 0..value / 10 {
-                        vec.push(RomanDigit::from(10)); 
+                        vec.push(RomanDigit::from(10));
                     }
-					if value%10 >0 {
-						vec.extend(RomanNumber::from(value % 10).0);
-					}
+                    if value % 10 > 0 {
+                        vec.extend(RomanNumber::from(value % 10).0);
+                    }
                 } else {
-                    vec = [RomanDigit::X, RomanDigit::L].to_vec(); 
-					if (value % 10) > 0 {
-						vec.extend(RomanNumber::from(value % 10).0);
-					}
+                    vec = [RomanDigit::X, RomanDigit::L].to_vec();
+                    if (value % 10) > 0 {
+                        vec.extend(RomanNumber::from(value % 10).0);
+                    }
                 }
                 vec
             }
 
-            50..90 => {
+            50..100 => {
                 let mut vec = Vec::new();
-                if value < 90 {
-                    vec.push(RomanDigit::L); 
-					if value - 50>0{
-						vec.extend(RomanNumber::from(value - 50).0);
-					}
+                if value >= 90 {
+                    vec = vec![RomanDigit::X, RomanDigit::C];
+                    if value % 10 > 0 {
+                        vec.extend(RomanNumber::from(value % 10).0);
+                    }
                 } else {
-                    vec = [RomanDigit::X, RomanDigit::C].to_vec();
+                    vec.push(RomanDigit::L);
+                    if value - 50 > 0 {
+                        vec.extend(RomanNumber::from(value - 50).0);
+                    }
                 }
                 vec
-            }
-
-            90..100 => {
-                if value >= 90 {
-					let mut vec =  vec![RomanDigit::X, RomanDigit::C];
-					if value%100>0{
-						vec.extend(RomanNumber::from(value%100).0);
-					}
-					vec
-                } else {
-                    let mut vec = Vec::new();
-                    vec.push(RomanDigit::C);
-						vec.extend(RomanNumber::from(100 - value).0);
-                    vec
-                }
-            }
-
+            },
             100..500 => {
                 let mut vec = Vec::new();
                 if value < 400 {
                     for _ in 0..value / 100 {
                         vec.push(RomanDigit::C);
                     }
-					if value%100 >0 {
-                    vec.extend(RomanNumber::from(value % 100).0);
-					}
+                    if value % 100 > 0 {
+                        vec.extend(RomanNumber::from(value % 100).0);
+                    }
                 } else {
-                    vec = [RomanDigit::C, RomanDigit::D].to_vec(); 
-					if value%100 >0 {
-                    vec.extend(RomanNumber::from(value % 100).0);
-					}
+                    vec = [RomanDigit::C, RomanDigit::D].to_vec();
+                    if value % 100 > 0 {
+                        vec.extend(RomanNumber::from(value % 100).0);
+                    }
                 }
                 vec
             }
@@ -126,15 +113,15 @@ impl From<u32> for RomanNumber {
             500..900 => {
                 let mut vec = Vec::new();
                 if value < 900 {
-                    vec.push(RomanDigit::D); 
-					if value-500>0{
-						vec.extend(RomanNumber::from(value - 500).0);
-					}
+                    vec.push(RomanDigit::D);
+                    if value - 500 > 0 {
+                        vec.extend(RomanNumber::from(value - 500).0);
+                    }
                 } else {
-                    vec = [RomanDigit::C, RomanDigit::M].to_vec(); 
-					if value%100 >0 {
-                    vec.extend(RomanNumber::from(value % 100).0);
-					}
+                    vec = [RomanDigit::C, RomanDigit::M].to_vec();
+                    if value % 100 > 0 {
+                        vec.extend(RomanNumber::from(value % 100).0);
+                    }
                 }
                 vec
             }
@@ -144,9 +131,9 @@ impl From<u32> for RomanNumber {
                 for _ in 0..value / 1000 {
                     vec.push(RomanDigit::M);
                 }
-				if value%1000 >0 {
-                vec.extend(RomanNumber::from(value % 1000).0);
-				}
+                if value % 1000 > 0 {
+                    vec.extend(RomanNumber::from(value % 1000).0);
+                }
                 vec
             }
         };
