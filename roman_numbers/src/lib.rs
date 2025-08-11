@@ -1,6 +1,7 @@
 use crate::RomanDigit::*;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+
 pub enum RomanDigit {
     Nulla,
     I,
@@ -91,7 +92,7 @@ impl From<u32> for RomanNumber {
                     }
                 }
                 vec
-            },
+            }
             100..500 => {
                 let mut vec = Vec::new();
                 if value < 400 {
