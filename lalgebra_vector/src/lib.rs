@@ -1,42 +1,44 @@
+use std::ops::{Add, Mul};
+use std::fmt::Debug;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Vector<T>(pub Vec<T>);
+pub struct Vector<T: Scalar>(pub Vec<T>);
 
-use std::{
-    fmt::Debug,
-    ops::{Add, Mul},
-};
+pub trait Scalar: Add<Output = Self> + Mul<Output = Self> + Copy {}
+impl<T> Scalar for T where T: Add<Output = T> + Mul<Output = T> + Copy {}
 
-impl<T: Add<Output = T> + Debug + Copy + Clone + Eq + PartialEq> Add for Vector<T> {
-    type Output = Self;
+impl<T: Scalar + Debug + PartialEq + Eq> Add for Vector<T> {
+    type Output = Option<Self>;
+
     fn add(self, rhs: Self) -> Self::Output {
-        assert_eq!(
-            self.0.len(),
-            rhs.0.len(),
-            "Vectors must have the same length"
-        );
-
-        let mut new = Vec::new();
-        for (i, _) in self.0.iter().enumerate() {
+        if self.0.len() != rhs.0.len() {
+            return None;
+        }
+        let mut new = Vec::with_capacity(self.0.len());
+        for i in 0..self.0.len() {
             new.push(self.0[i] + rhs.0[i]);
         }
-        Self(new)
+        Some(Self(new))
     }
 }
 
-impl<T: Add<Output = T> + Mul<Output = T> + Copy> Vector<T> {
+impl<T: Scalar> Vector<T> {
     pub fn new() -> Self {
         Self(Vec::new())
     }
 
     pub fn dot(&self, other: &Self) -> Option<T> {
-        if self.0.len() != other.0.len() || self.0.is_empty() {
+        if self.0.len() != other.0.len() {
             return None;
         }
-        let mut mjmo3 = self.0[0] * other.0[0];
-
-        for i in 1..self.0.len() {
-            mjmo3 = mjmo3 + (self.0[i] * other.0[i]);
+        if self.0.is_empty() {
+            return None;
         }
-        Some(mjmo3)
+
+        let mut sum = self.0[0] * other.0[0];
+        for i in 1..self.0.len() {
+            sum = sum + (self.0[i] * other.0[i]);
+        }
+        Some(sum)
     }
 }
