@@ -1,6 +1,6 @@
 use lalgebra_scalar::Scalar;
 
-#[derive(Debug ,PartialEq)]
+#[derive(Debug,Clone, PartialEq)]
 pub struct Matrix<T>(pub Vec<Vec<T>>);
 
 impl<T: Scalar<Item = T>> Matrix<T> {
@@ -9,7 +9,7 @@ impl<T: Scalar<Item = T>> Matrix<T> {
     }
 
     pub fn zero(row: usize, col: usize) -> Matrix<T> {
-        Matrix(vec![vec![<T as Scalar>::zero();col];row])
+        Matrix(vec![vec![<T as Scalar>::zero(); col]; row])
     }
 
     pub fn identity(n: usize) -> Matrix<T> {
