@@ -25,7 +25,7 @@ pub enum Event<'a> {
     Holiday,
 }
 
-use std::fmt::{self, format};
+use std::fmt::{self};
 
 impl fmt::Display for Notification {
     fn fmt<'a>(&self, f: &mut fmt::Formatter<'a>) -> fmt::Result {
