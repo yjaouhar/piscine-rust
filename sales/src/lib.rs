@@ -28,7 +28,8 @@ impl Cart {
     pub fn generate_receipt(&mut self) -> Vec<f32> {
         let mut arr = self.items.iter().map(|f|f.1).collect::<Vec<_>>();
         arr.sort_by(|a, b| a.partial_cmp(&b).unwrap());
-        arr
+       self.receipt =  arr.clone();
+       arr
         
     }
 }
