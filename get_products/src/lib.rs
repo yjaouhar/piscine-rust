@@ -1,0 +1,10 @@
+pub fn get_products(arr: Vec<usize>) -> Vec<usize> {
+    arr.iter()
+        .map(|n| {
+            let n = arr.iter().filter(|nb| *nb != n).collect::<Vec<_>>();
+            let mut c = 1;
+            n.iter().for_each(|f| c *= *f);
+            c
+        })
+        .collect::<Vec<_>>()
+}
