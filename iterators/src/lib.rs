@@ -4,15 +4,16 @@ pub struct Collatz {
 }
 
 impl Iterator for Collatz {
-    type Item = u64;
+    type Item = Self;
     fn next(&mut self) -> Option<Self::Item> {
         if self.v > 1 {
+            let c =*self ;
             if self.v % 2 == 0 {
                 self.v = self.v / 2;
-                Some(self.v)
-            }else {
-                self.v = self.v*3+1;
-                Some(self.v)
+                Some(c)
+            } else {
+                self.v = self.v * 3 + 1;
+                Some(c)
             }
         } else {
             None
