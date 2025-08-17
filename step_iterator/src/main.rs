@@ -10,4 +10,6 @@ fn main() {
 		print!("{},", v)
 	}
 	println!();
+    let a = [1, 2, 3];
+let mut iter = a.iter();
 }
