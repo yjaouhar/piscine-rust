@@ -20,9 +20,10 @@ impl<T> StepIterator<T> {
 impl<T: std::ops::Add<T, Output = T> + Copy + std::cmp::PartialOrd> std::iter::Iterator for StepIterator<T> {
     type Item = T;
     fn next(&mut self) -> Option<Self::Item> {
-        if self.start+self.step  <= self.end {
+        if self.start <= self.end {
+            let s = self.start ;
             self.start = self.start+self.step ;
-            return Some(self.start);
+            return Some(s);
         };
         None
     }
