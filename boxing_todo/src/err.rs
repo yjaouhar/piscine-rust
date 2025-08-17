@@ -1,4 +1,4 @@
-use std::fmt;
+use core::fmt;
 use std::{error::Error, fmt::Display};
 #[derive(Debug)]
 pub enum ParseErr {
@@ -8,8 +8,9 @@ pub enum ParseErr {
 
 impl Display for ParseErr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+       
         match self {
-            ParseErr::Empty => write!(f, "Failed to parse todo file: no tasks found"),
+            ParseErr::Empty => write!(f, "Failed to parse todo file"),
             ParseErr::Malformed(_) => write!(f, "Failed to parse todo file"),
         }
     }
@@ -18,12 +19,11 @@ impl Display for ParseErr {
 impl Error for ParseErr {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
-            ParseErr::Empty => None,
-            ParseErr::Malformed(err) => Some(&**err),
+           ParseErr::Empty => None,
+            ParseErr::Malformed(_) => Some(self), 
         }
     }
 }
-
 #[derive(Debug)]
 pub struct ReadErr {
     pub child_err: Box<dyn Error>,
